@@ -1,42 +1,47 @@
-'''cleaned_lines = sc.parallelize(rdd.take(2)).map(get_file_location).flatMap(process_file)
-cleaned_lines.cache()
-unigram_counts = cleaned_lines.flatMap(output_unigrams)
-bigram_counts = cleaned_lines.flatMap(output_bigrams)
-trigram_counts = cleaned_lines.flatMap(output_trigrams)
+    cleaned_lines = sc.parallelize(rdd.take(2)).map(get_file_location).flatMap(process_file)
+    cleaned_lines.cache()
+    unigram_counts = cleaned_lines.flatMap(output_unigrams)
+    bigram_counts = cleaned_lines.flatMap(output_bigrams)
+    trigram_counts = cleaned_lines.flatMap(output_trigrams)
 
-unigram_table = sqlContext.createDataFrame(unigram_counts, ['token', 'uni_count'])
-bigram_table = sqlContext.createDataFrame(bigram_counts, ['pair', 'parent','child','bi_count'])
-trigram_table = sqlContext.createDataFrame(trigram_counts, ['pair', 'parent','child1','child2','tri_count'])
+    unigram_table = sqlContext.createDataFrame(unigram_counts, ['token', 'uni_count'])
+    bigram_table = sqlContext.createDataFrame(bigram_counts, ['pair', 'parent','child','bi_count'])
+    trigram_table = sqlContext.createDataFrame(trigram_counts, ['pair', 'parent','child1','child2','tri_count'])
 
-unigram_table.registerTempTable('unigram_table')
-bigram_table.registerTempTable('bigram_table')
-trigram_table.registerTempTable('trigram_table')
+    unigram_table.registerTempTable('unigram_table')
+    bigram_table.registerTempTable('bigram_table')
+    trigram_table.registerTempTable('trigram_table')
 
-unigram_count_table = sqlContext.sql('''SELECT * FROM(
-														SELECT token , sum(uni_count) as uni_count from unigram_table GROUP BY token	
+    unigram_count_table = sqlContext.sql('''SELECT * FROM(
+														SELECT 
+    token , sum(uni_count) as uni_count from unigram_table GROUP BY token	
 													)
 										WHERE uni_count > 3600																		
 									 ''')
 
-bigram_count_table = sqlContext.sql('''SELECT * FROM(
-														SELECT pair,first(parent) as parent,first(child) as child , sum(bi_count) as bi_count from bigram_table GROUP BY pair , parent, child	
+    bigram_count_table = sqlContext.sql('''SELECT * FROM(
+														SELECT 
+    pair,first(parent) as parent,first(child) as child , sum(bi_count) as bi_count from bigram_table GROUP BY pair , 
+    parent, child	
 													)
 										WHERE bi_count > 3600																		
 									 ''')
 
-trigram_count_table = sqlContext.sql('''SELECT * FROM(
-														SELECT pair,first(parent) as parent,first(child1) as child1,first(child2) as child2 , sum(tri_count) as tri_count from trigram_table GROUP BY pair , parent, child1, child2	
+    trigram_count_table = sqlContext.sql('''SELECT * FROM(
+														SELECT 
+    pair,first(parent) as parent,first(child1) as child1,first(child2) as child2 , sum(tri_count) as tri_count from 
+    trigram_table GROUP BY pair , parent, child1, child2	
 													)
 										WHERE tri_count > 3600																		
 									 ''')
 
 
-unigram_count_table.registerTempTable('unigram_table')
-bigram_count_table.registerTempTable('bigram_table')
-trigram_count_table.registerTempTable('trigram_table')
+    unigram_count_table.registerTempTable('unigram_table')
+    bigram_count_table.registerTempTable('bigram_table')
+    trigram_count_table.registerTempTable('trigram_table')
 
 
-final_bigrams =  sqlContext.sql(
+    final_bigrams =  sqlContext.sql(
 		
 		'''
 		SELECT 
@@ -57,7 +62,7 @@ final_bigrams =  sqlContext.sql(
 					).rdd.take(400000)
 
 
-final_trigrams =  sqlContext.sql(
+    final_trigrams =  sqlContext.sql(
 		
 		'''
 		SELECT 
@@ -95,9 +100,3 @@ final_trigrams =  sqlContext.sql(
 
 
 	
-for row in final_bigrams:
-	BI_GRAM_TOKENS.add(row.pair)
-
-for row in final_trigrams:
-	TRI_GRAM_TOKENS.add(row.pair)
-'''
