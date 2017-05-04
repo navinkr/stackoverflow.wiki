@@ -1,4 +1,4 @@
-``cleaned_lines = sc.parallelize(rdd.take(2)).map(get_file_location).flatMap(process_file)
+`cleaned_lines = sc.parallelize(rdd.take(2)).map(get_file_location).flatMap(process_file)
 cleaned_lines.cache()
 unigram_counts = cleaned_lines.flatMap(output_unigrams)
 bigram_counts = cleaned_lines.flatMap(output_bigrams)
