@@ -34,11 +34,11 @@
       " ) " +
       " WHERE bi_count > 3600  ")
 
-    val trigram_count_table = sqlContext.sql(" SELECT * FROM( " +
+     val trigram_count_table = sqlContext.sql(" SELECT * FROM( " +
       " SELECT pair,first(parent) as parent,first(child1) as child1,first(child2) as child2 , sum(tri_count) as tri_count 
-   from trigram_table GROUP BY pair , parent, child1, child2 " +
-      "		) " +
-      "	WHERE tri_count > 3600 ")
+       from trigram_table GROUP BY pair , parent, child1, child2 " +
+        "		) " +
+        "	WHERE tri_count > 3600 ")
 
     unigram_count_table.registerTempTable("unigram_table")
     bigram_count_table.registerTempTable("bigram_table")
@@ -53,7 +53,7 @@
         "			(log(a.bi_count) -log(a.uni_count) - log(unigram_table.uni_count)) as score " +
         "		FROM 	( " +
         "				SELECT * FROM bigram_table JOIN unigram_table ON bigram_table.parent = 
-    unigram_table.token " +
+      unigram_table.token " +
         "				) as a	 " +
         "		JOIN unigram_table ON a.child = unigram_table.token		 " +
         "		WHERE a.bi_count > 4000 " +
@@ -93,10 +93,10 @@
 
     for (row <- final_bigrams) {
       Trigram.BI_GRAM_TOKENS += row.get(0).toString()
-    }
+     }
     val loop1_Date = new java.util.Date()
 
-     for (row <- final_trigrams) {
+      for (row <- final_trigrams) {
       Trigram.TRI_GRAM_TOKENS += row.get(0).toString()
       }
         sc.stop()
