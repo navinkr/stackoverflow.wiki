@@ -98,5 +98,11 @@
 					).rdd.take(300000)
 
 
+    for row in final_bigrams:
+	BI_GRAM_TOKENS.add(row.pair)
+
+    for row in final_trigrams:
+	TRI_GRAM_TOKENS.add(row.pair)
+
 
 	
